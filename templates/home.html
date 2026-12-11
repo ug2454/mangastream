@@ -1,0 +1,97 @@
+{{template "base.html" .}}
+
+{{define "title"}}MangaStream — Read Manga, Your Way{{end}}
+
+{{define "content"}}
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1>Read manga with the<br><span class="gradient-text">translation you trust</span></h1>
+      <p>Official releases and fan translations — side by side. Pick the one that's right for you. Support creators and translators directly.</p>
+      <div class="hero-actions">
+        <a href="#catalog" class="btn-primary">Browse Manga</a>
+        <a href="#how" class="btn-ghost">How it works</a>
+      </div>
+    </div>
+    <div class="hero-cards">
+      {{range $i, $m := .Featured}}
+      <div class="hero-card" style="--delay: {{$i}}">
+        <img src="{{$m.Cover}}" alt="{{$m.Title}}" loading="lazy">
+        <div class="hero-card-info">
+          <span class="badge badge-{{if eq $m.Status "Completed"}}complete{{else}}ongoing{{end}}">{{$m.Status}}</span>
+          <p>{{$m.Title}}</p>
+        </div>
+      </div>
+      {{end}}
+    </div>
+  </div>
+</section>
+
+<section class="how-section" id="how">
+  <div class="section-inner">
+    <h2 class="section-title">How MangaStream works</h2>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-icon">📚</div>
+        <h3>Publishers release here</h3>
+        <p>Licensed publishers upload official chapters directly to the platform and earn revenue from reads.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-icon">🌐</div>
+        <h3>Translators contribute</h3>
+        <p>Verified fan translators submit their own translations for any title. Readers rate quality over time.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-icon">🎛️</div>
+        <h3>You choose</h3>
+        <p>Switch between official and fan translations mid-chapter with one tap. No piracy. Everyone gets paid.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="catalog-section" id="catalog">
+  <div class="section-inner">
+    <div class="catalog-header">
+      <h2 class="section-title">Browse Manga</h2>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="Action">Action</button>
+        <button class="filter-btn" data-filter="Fantasy">Fantasy</button>
+        <button class="filter-btn" data-filter="Sci-Fi">Sci-Fi</button>
+        <button class="filter-btn" data-filter="Drama">Drama</button>
+        <button class="filter-btn" data-filter="Slice of Life">Slice of Life</button>
+      </div>
+    </div>
+
+    <div class="manga-grid" id="mangaGrid">
+      {{range .Catalog}}
+      <a href="/manga/{{.ID}}" class="manga-card" data-genres="{{range .Genre}}{{.}} {{end}}">
+        <div class="manga-cover">
+          <img src="{{.Cover}}" alt="{{.Title}}" loading="lazy">
+          <div class="manga-overlay">
+            <span class="read-btn">Read Now</span>
+          </div>
+          <span class="badge badge-{{if eq .Status "Completed"}}complete{{else}}ongoing{{end}} badge-cover">{{.Status}}</span>
+        </div>
+        <div class="manga-info">
+          <h3 class="manga-title">{{.Title}}</h3>
+          <p class="manga-author">{{.Author}}</p>
+          <div class="manga-meta">
+            <span class="manga-rating">★ {{printf "%.1f" .Rating}}</span>
+            <span class="manga-views">{{.Views}} views</span>
+          </div>
+          <div class="manga-genres">
+            {{range .Genre}}<span class="genre-tag">{{.}}</span>{{end}}
+          </div>
+        </div>
+      </a>
+      {{end}}
+    </div>
+  </div>
+</section>
+{{end}}
+
+{{define "scripts"}}
+<script src="/static/js/home.js"></script>
+{{end}}

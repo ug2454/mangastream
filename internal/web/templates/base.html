@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{block "title" .}}MangaStream{{end}}</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  {{block "head" .}}{{end}}
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <span class="logo-icon">⛩</span>
+        <span class="logo-text">MangaStream</span>
+      </a>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Browse</a>
+        <a href="/#genres" class="nav-link">Genres</a>
+        <a href="#" class="nav-link">New Releases</a>
+      </div>
+      <div class="nav-actions">
+        <div class="search-box">
+          <input type="text" placeholder="Search manga..." class="search-input" id="searchInput">
+          <span class="search-icon">🔍</span>
+        </div>
+        <a href="#" class="btn-nav">Sign In</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    {{block "content" .}}{{end}}
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon">⛩</span>
+        <span class="logo-text">MangaStream</span>
+        <p class="footer-tagline">Official releases. Fan-quality translations. Your choice.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <a href="#">Browse</a>
+          <a href="#">New Releases</a>
+          <a href="#">Top Rated</a>
+        </div>
+        <div class="footer-col">
+          <h4>Creators</h4>
+          <a href="#">Publisher Portal</a>
+          <a href="#">Translator Hub</a>
+          <a href="#">Submit Work</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">FAQ</a>
+          <a href="#">Contact</a>
+          <a href="#">Report Issue</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 MangaStream. Empowering creators and translators worldwide.</p>
+    </div>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+  {{block "scripts" .}}{{end}}
+</body>
+</html>

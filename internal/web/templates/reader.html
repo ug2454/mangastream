@@ -1,0 +1,82 @@
+{{template "base.html" .}}
+
+{{define "title"}}{{.Manga.Title}} — Ch.{{.Chapter.Number}} — MangaStream{{end}}
+
+{{define "head"}}
+<style>
+  .navbar { position: sticky; top: 0; z-index: 100; }
+  body { background: #0a0a0a; }
+</style>
+{{end}}
+
+{{define "content"}}
+<div class="reader-wrap">
+
+  <!-- Reader toolbar -->
+  <div class="reader-toolbar">
+    <div class="reader-toolbar-left">
+      <a href="/manga/{{.Manga.ID}}" class="toolbar-back">← {{.Manga.Title}}</a>
+      <span class="toolbar-sep">/</span>
+      <span class="toolbar-chapter">Chapter {{.Chapter.Number}}: {{.Chapter.Title}}</span>
+    </div>
+    <div class="reader-toolbar-center">
+      <span class="page-indicator" id="pageIndicator">1 / {{len .Translation.Pages}}</span>
+    </div>
+    <div class="reader-toolbar-right">
+      <button class="toolbar-btn" id="settingsBtn" title="Reader settings">⚙️</button>
+    </div>
+  </div>
+
+  <!-- Translation picker -->
+  <div class="translation-bar">
+    <span class="translation-bar-label">Translation:</span>
+    <div class="translation-options" id="translationOptions">
+      {{range .Chapter.Translations}}
+      <a href="/manga/{{$.Manga.ID}}/{{$.Chapter.ID}}?t={{.ID}}"
+         class="translation-opt {{if eq .ID $.Translation.ID}}active{{end}}">
+        <span class="trans-type-dot {{if eq .Type "official"}}dot-official{{else}}dot-fan{{end}}"></span>
+        <span class="trans-label">{{.Label}}</span>
+        {{if eq .Type "official"}}<span class="trans-badge-official">Official</span>{{end}}
+      </a>
+      {{end}}
+    </div>
+    <div class="translation-author">
+      by <strong>{{.Translation.Author}}</strong>
+      <span class="trans-type-pill {{if eq .Translation.Type "official"}}pill-official{{else}}pill-fan{{end}}">
+        {{if eq .Translation.Type "official"}}Official{{else}}Fan{{end}}
+      </span>
+    </div>
+  </div>
+
+  <!-- Pages -->
+  <div class="reader-pages" id="readerPages">
+    {{range $i, $page := .Translation.Pages}}
+    <div class="reader-page" id="page-{{$i}}">
+      <img src="{{$page}}" alt="Page {{$i}}" loading="{{if lt $i 3}}eager{{else}}lazy{{end}}" class="page-img">
+    </div>
+    {{end}}
+  </div>
+
+  <!-- Chapter nav -->
+  <div class="chapter-nav">
+    {{if .PrevChapter}}
+    <a href="/manga/{{.Manga.ID}}/{{.PrevChapter.ID}}" class="btn-chapter-nav">← Previous Chapter</a>
+    {{else}}
+    <span class="btn-chapter-nav disabled">← Previous Chapter</span>
+    {{end}}
+
+    <a href="/manga/{{.Manga.ID}}" class="btn-chapter-home">Chapter List</a>
+
+    {{if .NextChapter}}
+    <a href="/manga/{{.Manga.ID}}/{{.NextChapter.ID}}" class="btn-chapter-nav">Next Chapter →</a>
+    {{else}}
+    <span class="btn-chapter-nav disabled">Next Chapter →</span>
+    {{end}}
+  </div>
+
+</div>
+{{end}}
+
+{{define "scripts"}}
+<script src="/static/js/reader.js"></script>
+{{end}}

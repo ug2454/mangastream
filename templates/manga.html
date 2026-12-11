@@ -1,0 +1,72 @@
+{{template "base.html" .}}
+
+{{define "title"}}{{.Manga.Title}} — MangaStream{{end}}
+
+{{define "content"}}
+<div class="manga-detail">
+  <div class="manga-detail-hero" style="background-image: url('{{.Manga.Cover}}')">
+    <div class="manga-detail-hero-overlay"></div>
+  </div>
+
+  <div class="manga-detail-body">
+    <div class="manga-detail-sidebar">
+      <img src="{{.Manga.Cover}}" alt="{{.Manga.Title}}" class="manga-detail-cover">
+      <div class="manga-detail-stats">
+        <div class="stat">
+          <span class="stat-label">Rating</span>
+          <span class="stat-value">★ {{printf "%.1f" .Manga.Rating}}</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Views</span>
+          <span class="stat-value">{{.Manga.Views}}</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Status</span>
+          <span class="stat-value">
+            <span class="badge badge-{{if eq .Manga.Status "Completed"}}complete{{else}}ongoing{{end}}">{{.Manga.Status}}</span>
+          </span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Author</span>
+          <span class="stat-value">{{.Manga.Author}}</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Artist</span>
+          <span class="stat-value">{{.Manga.Artist}}</span>
+        </div>
+      </div>
+      <div class="manga-genres-detail">
+        {{range .Manga.Genre}}<span class="genre-tag">{{.}}</span>{{end}}
+      </div>
+    </div>
+
+    <div class="manga-detail-main">
+      <h1 class="manga-detail-title">{{.Manga.Title}}</h1>
+      <p class="manga-detail-description">{{.Manga.Description}}</p>
+
+      <div class="translation-notice">
+        <span class="notice-icon">🎛️</span>
+        <span>This title has multiple translations available. You can switch between them while reading.</span>
+      </div>
+
+      <div class="chapters-section">
+        <h2 class="chapters-heading">Chapters</h2>
+        <div class="chapters-list">
+          {{range .Manga.Chapters}}
+          <div class="chapter-row">
+            <div class="chapter-info">
+              <span class="chapter-num">Chapter {{.Number}}</span>
+              <span class="chapter-title">{{.Title}}</span>
+            </div>
+            <div class="chapter-right">
+              <span class="translation-count">{{len .Translations}} translation{{if gt (len .Translations) 1}}s{{end}}</span>
+              <a href="/manga/{{$.Manga.ID}}/{{.ID}}" class="btn-read">Read</a>
+            </div>
+          </div>
+          {{end}}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{{end}}
